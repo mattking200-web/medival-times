@@ -1,0 +1,331 @@
+<strong>Taoism</strong> is more spiritual than Confucianism. It focuses on living in harmony with <strong>nature</strong> and finding balance. The "Yin and Yang" symbol comes from Taoism, representing how opposite forces can actually be connected.
+        
+        
+
+        <br><br>
+        <strong>Buddhism</strong> arrived in China later. It teaches that people can find peace by ending suffering and through <strong>meditation</strong>. It also teaches that all living things should be treated with kindness.
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-title">🤝 Activity 7 — Match the Beliefs</div>
+      <div class="activity-desc">Match the belief system to its main focus. Click a slot on the right, then click a definition from the bank.</div>
+
+      <div class="match-container">
+        <div class="match-row">
+          <div class="match-term">Confucianism</div>
+          <div class="match-arrow">➔</div>
+          <div class="match-def-slot" id="match-slot-0" onclick="selectMatchSlot(0)">Click to match</div>
+        </div>
+        <div class="match-row">
+          <div class="match-term">Taoism</div>
+          <div class="match-arrow">➔</div>
+          <div class="match-def-slot" id="match-slot-1" onclick="selectMatchSlot(1)">Click to match</div>
+        </div>
+        <div class="match-row">
+          <div class="match-term">Buddhism</div>
+          <div class="match-arrow">➔</div>
+          <div class="match-def-slot" id="match-slot-2" onclick="selectMatchSlot(2)">Click to match</div>
+        </div>
+      </div>
+
+      <div class="def-bank" id="matchBank">
+        </div>
+
+      <button class="btn-check" onclick="checkMatching()">✅ Check Matches</button>
+      <div class="feedback-msg" id="matchFeedback"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" onclick="showTab(2)">← Six Nations</button>
+      <button class="nav-btn" onclick="showTab(4)">Next: Final Challenge →</button>
+    </div>
+  </div>
+
+    <div class="section-panel" id="panel4">
+    <div class="activity-card" id="preFinalCard">
+      <div class="activity-title">🏁 Ready for the Final Score?</div>
+      <p class="activity-desc">You have explored Medieval England, Ancient Rome, the Six Nations, and Ancient China. If you've finished all activities, click below to see your rank!</p>
+      <button class="btn-check" style="background:var(--gold); color:var(--ink);" onclick="finishQuest()">🏆 Claim Your Reward</button>
+    </div>
+
+    <div class="trophy-card" id="finalTrophy">
+      <span class="trophy-icon">🏺</span>
+      <h2>Master Explorer!</h2>
+      <p>You have successfully navigated through the social structures and beliefs of the ancient world.</p>
+      <span class="final-score" id="finalScoreDisplay">0/0</span>
+      <p id="rankText"></p>
+      <button class="nav-btn" style="margin-top:20px" onclick="location.reload()">Start New Quest</button>
+    </div>
+  </div>
+
+</div> <script>
+  // STATE MANAGEMENT
+  let currentScore = 0;
+  let totalPossible = 20; // Adjusted based on activity count
+  const completedActivities = new Set();
+  
+  // 1. NAVIGATION
+  function showTab(index) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(`panel${index}`).classList.add('active');
+    document.getElementById(`tab${index}`).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function updateProgress() {
+    const progress = (completedActivities.size / 8) * 100; // 8 total activities
+    document.getElementById('progressFill').style.width = `${progress}%`;
+    document.getElementById('scoreBadge').innerText = `${currentScore} pts`;
+  }
+
+  // 2. PYRAMID LOGIC (MEDIEVAL)
+  let selectedPLevel = null;
+  const pyramidCorrect = ['King', 'Noblemen', 'Lords', 'Peasants'];
+  let currentPyramid = [null, null, null, null];
+
+  function selectPyramidLevel(idx) {
+    selectedPLevel = idx;
+    document.querySelectorAll('.pyramid-level').forEach(el => el.style.borderColor = 'rgba(44,26,14,0.3)');
+    document.getElementById(`plevel${idx}`).style.borderColor = 'var(--blue)';
+  }
+
+  function fillPyramid(word) {
+    if (selectedPLevel === null) return;
+    currentPyramid[selectedPLevel] = word;
+    const el = document.getElementById(`plevel${selectedPLevel}`);
+    el.innerText = word;
+    el.classList.add('filled');
+    selectedPLevel = null;
+  }
+
+  function checkPyramid() {
+    let correct = 0;
+    currentPyramid.forEach((val, i) => {
+      const el = document.getElementById(`plevel${i}`);
+      if (val === pyramidCorrect[i]) {
+        el.className = `pyramid-level pyramid-${i+1} correct-py`;
+        correct++;
+      } else {
+        el.className = `pyramid-level pyramid-${i+1} wrong-py`;
+      }
+    });
+    
+    const feedback = document.getElementById('pyramidFeedback');
+    feedback.className = 'feedback-msg show ' + (correct === 4 ? 'correct' : 'partial');
+    feedback.innerText = correct === 4 ? "Perfect! The King is at the top." : `You got ${correct}/4 right. Try again!`;
+    
+    if (correct === 4 && !completedActivities.has('pyramid')) {
+      currentScore += 5;
+      completedActivities.add('pyramid');
+      updateProgress();
+    }
+  }
+
+  function resetPyramid() {
+    currentPyramid = [null, null, null, null];
+    for(let i=0; i<4; i++) {
+      const el = document.getElementById(`plevel${i}`);
+      el.innerText = "Click to fill";
+      el.className = `pyramid-level pyramid-${i+1}`;
+    }
+    document.getElementById('pyramidFeedback').classList.remove('show');
+  }
+
+  // 3. QUIZ LOGIC
+  function answerMC(section, qIdx, optIdx, isCorrect) {
+    const qID = `mc${section}_${qIdx}`;
+    const container = document.getElementById(qID);
+    const options = container.querySelectorAll('.mc-opt');
+    
+    options.forEach((opt, i) => {
+      opt.classList.add('locked');
+      if (i === optIdx) {
+        opt.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+      }
+      if (!isCorrect && i === Array.from(options).findIndex(o => o.onclick.toString().includes('true'))) {
+        opt.classList.add('reveal-correct');
+      }
+    });
+
+    if (isCorrect && !completedActivities.has(qID)) {
+      currentScore += 2;
+      completedActivities.add(qID);
+      updateProgress();
+    }
+  }
+
+  // 4. ROME PATRICIAN/PLEBEIAN
+  const romePeople = [
+    { name: "A wealthy Senator", type: "Patrician" },
+    { name: "A farm worker", type: "Plebeian" },
+    { name: "A shop owner", type: "Plebeian" },
+    { name: "A powerful landowner", type: "Patrician" }
+  ];
+
+  function initRome() {
+    const container = document.getElementById('patPleb');
+    romePeople.forEach((p, i) => {
+      container.innerHTML += `
+        <div class="mc-opt" style="justify-content:space-between">
+          <span>${p.name}</span>
+          <select id="romeSel${i}" style="padding:4px; border-radius:5px;">
+            <option value="">Select...</option>
+            <option value="Patrician">Patrician</option>
+            <option value="Plebeian">Plebeian</option>
+          </select>
+        </div>`;
+    });
+  }
+
+  function checkPatPleb() {
+    let correct = 0;
+    romePeople.forEach((p, i) => {
+      const val = document.getElementById(`romeSel${i}`).value;
+      if (val === p.type) correct++;
+    });
+    const feedback = document.getElementById('patPlebFeedback');
+    feedback.className = `feedback-msg show ${correct === 4 ? 'correct' : 'partial'}`;
+    feedback.innerText = `You identified ${correct}/4 correctly!`;
+    if (correct === 4 && !completedActivities.has('rome')) {
+      currentScore += 4;
+      completedActivities.add('rome');
+      updateProgress();
+    }
+  }
+
+  // 5. VENN DIAGRAM (ROME vs ENGLAND)
+  const vennFacts = [
+    { text: "Used the Feudal System", zone: 2 },
+    { text: "Had a Social Hierarchy", zone: 1 },
+    { text: "Used Slaves", zone: 0 },
+    { text: "Kings held land", zone: 2 }
+  ];
+
+  function initVenn() {
+    const bank = document.getElementById('vennBank');
+    vennFacts.forEach((f, i) => {
+      bank.innerHTML += `<div class="venn-fact-chip" id="vfact${i}" onclick="placeVenn(${i})">${f.text}</div>`;
+    });
+  }
+
+  let selectedVennFact = null;
+  function placeVenn(idx) {
+    const zone = prompt("Where does this go? (0=Rome Only, 1=Both, 2=England Only)");
+    if (zone !== null && zone >= 0 && zone <= 2) {
+      const chip = document.getElementById(`vfact${idx}`);
+      chip.classList.add('placed');
+      document.getElementById(`vennZone${zone}`).innerHTML += `<div class="venn-placed-chip">${chip.innerText}</div>`;
+    }
+  }
+
+  // 6. SIX NATIONS DUTIES
+  const duties = [
+    "Choose the male leader", "Lead the army in battle", "Assign names to clan members", "Make major clan decisions"
+  ];
+  const correctDuties = [0, 2, 3];
+
+  function initClans() {
+    const container = document.getElementById('clanDuties');
+    duties.forEach((d, i) => {
+      container.innerHTML += `<label class="mc-opt" style="cursor:pointer"><input type="checkbox" id="duty${i}"> ${d}</label>`;
+    });
+  }
+
+  function checkClanDuties() {
+    let isPerfect = true;
+    duties.forEach((_, i) => {
+      const checked = document.getElementById(`duty${i}`).checked;
+      const shouldBe = correctDuties.includes(i);
+      if (checked !== shouldBe) isPerfect = false;
+    });
+    const feedback = document.getElementById('clanDutiesFeedback');
+    feedback.className = `feedback-msg show ${isPerfect ? 'correct' : 'wrong'}`;
+    feedback.innerText = isPerfect ? "Correct! Clan mothers were very powerful." : "Not quite. Remember, they chose leaders and names.";
+    if (isPerfect && !completedActivities.has('clans')) {
+      currentScore += 3;
+      completedActivities.add('clans');
+      updateProgress();
+    }
+  }
+
+  // 7. CHINA MATCHING
+  const matches = [
+    { term: 0, text: "Focused on morals and respect" },
+    { term: 1, text: "Focus on nature and balance" },
+    { term: 2, text: "Focus on meditation and peace" }
+  ];
+  let selectedMatchSlot = null;
+  let currentMatches = [null, null, null];
+
+  function selectMatchSlot(idx) {
+    selectedMatchSlot = idx;
+    document.querySelectorAll('.match-def-slot').forEach(s => s.style.borderColor = "#ccc");
+    document.getElementById(`match-slot-${idx}`).style.borderColor = "var(--teal)";
+  }
+
+  function initMatching() {
+    const bank = document.getElementById('matchBank');
+    const shuffled = [...matches].sort(() => Math.random() - 0.5);
+    shuffled.forEach((m, i) => {
+      bank.innerHTML += `<div class="def-chip" id="def${m.term}" onclick="fillMatch(${m.term}, '${m.text}')">${m.text}</div>`;
+    });
+  }
+
+  function fillMatch(id, text) {
+    if (selectedMatchSlot === null) return;
+    currentMatches[selectedMatchSlot] = id;
+    const slot = document.getElementById(`match-slot-${selectedMatchSlot}`);
+    slot.innerText = text;
+    slot.classList.add('filled');
+    selectedMatchSlot = null;
+  }
+
+  function checkMatching() {
+    let correct = 0;
+    currentMatches.forEach((val, i) => {
+      if (val === i) correct++;
+    });
+    const feedback = document.getElementById('matchFeedback');
+    feedback.className = `feedback-msg show ${correct === 3 ? 'correct' : 'partial'}`;
+    feedback.innerText = `You matched ${correct}/3 correctly!`;
+    if (correct === 3 && !completedActivities.has('match')) {
+      currentScore += 3;
+      completedActivities.add('match');
+      updateProgress();
+    }
+  }
+
+  // FINAL QUEST
+  function finishQuest() {
+    document.getElementById('preFinalCard').style.display = 'none';
+    document.getElementById('finalTrophy').classList.add('show');
+    document.getElementById('finalScoreDisplay').innerText = `${currentScore} Points`;
+    
+    let rank = "Novice Explorer";
+    if (currentScore > 10) rank = "Advanced Historian";
+    if (currentScore > 18) rank = "Legendary Scholar";
+    document.getElementById('rankText').innerText = `Your Rank: ${rank}`;
+    
+    for(let i=0; i<30; i++) createConfetti();
+  }
+
+  function createConfetti() {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.backgroundColor = ['#d4a017', '#f0c040', '#1a7a6e', '#c0392b'][Math.floor(Math.random()*4)];
+    c.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+
+  // Initialize all elements on load
+  window.onload = () => {
+    initRome();
+    initVenn();
+    initClans();
+    initMatching();
+  };
+</script>
