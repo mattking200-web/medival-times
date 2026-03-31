@@ -7,20 +7,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --parchment: #f5e6c8;
-    --parchment-dark: #e8d5a3;
-    --ink: #2c1a0e;
-    --red: #c0392b;
-    --gold: #d4a017;
-    --gold-bright: #f0c040;
-    --teal: #1a7a6e;
-    --teal-light: #25b09a;
-    --blue: #1a3a6e;
-    --blue-light: #2d6abf;
-    --green: #2e7d32;
-    --correct: #27ae60;
-    --wrong: #e74c3c;
-    --shadow: rgba(44,26,14,0.18);
+    --parchment: #f5e6c8; --parchment-dark: #e8d5a3; --ink: #2c1a0e;
+    --red: #c0392b; --gold: #d4a017; --gold-bright: #f0c040;
+    --teal: #1a7a6e; --teal-light: #25b09a; --blue: #1a3a6e;
+    --blue-light: #2d6abf; --green: #2e7d32; --correct: #27ae60;
+    --wrong: #e74c3c; --shadow: rgba(44,26,14,0.18);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,15 +19,12 @@
   body {
     font-family: 'Nunito', sans-serif;
     background: #1a0e05;
-    background-image:
-      radial-gradient(ellipse at 20% 20%, #2d1a08 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 80%, #0a1a2e 0%, transparent 60%);
+    background-image: radial-gradient(ellipse at 20% 20%, #2d1a08 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, #0a1a2e 0%, transparent 60%);
     min-height: 100vh;
     color: var(--ink);
     overflow-x: hidden;
   }
 
-  /* STARS BACKGROUND */
   .stars {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 0;
@@ -45,1609 +33,311 @@
       radial-gradient(1px 1px at 30% 60%, rgba(255,220,120,0.4) 0%, transparent 100%),
       radial-gradient(1px 1px at 50% 15%, rgba(255,220,120,0.5) 0%, transparent 100%),
       radial-gradient(1px 1px at 70% 40%, rgba(255,220,120,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 90% 70%, rgba(255,220,120,0.5) 0%, transparent 100%),
-      radial-gradient(1px 1px at 15% 80%, rgba(255,220,120,0.4) 0%, transparent 100%),
-      radial-gradient(1px 1px at 85% 10%, rgba(255,220,120,0.6) 0%, transparent 100%);
+      radial-gradient(1px 1px at 90% 70%, rgba(255,220,120,0.5) 0%, transparent 100%);
   }
 
-  .app-wrapper {
-    position: relative; z-index: 1;
-    max-width: 780px; margin: 0 auto;
-    padding: 24px 16px 60px;
-  }
+  .app-wrapper { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 24px 16px 60px; }
 
-  /* HEADER */
   .site-header {
-    text-align: center;
-    margin-bottom: 28px;
-    padding: 28px 20px 20px;
+    text-align: center; margin-bottom: 28px; padding: 28px 20px 20px;
     background: linear-gradient(135deg, #2c1a0e 0%, #1a0e30 100%);
-    border-radius: 20px;
-    border: 2px solid var(--gold);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(212,160,23,0.3);
-    position: relative;
-    overflow: hidden;
+    border-radius: 20px; border: 2px solid var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
   }
-  .site-header::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% -20%, rgba(212,160,23,0.15) 0%, transparent 70%);
-  }
-  .site-header h1 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(22px, 5vw, 36px);
-    color: var(--gold-bright);
-    text-shadow: 0 2px 12px rgba(212,160,23,0.5);
-    letter-spacing: 2px;
-    position: relative;
-  }
-  .site-header .subtitle {
-    color: rgba(245,230,200,0.75);
-    font-size: 14px;
-    margin-top: 6px;
-    letter-spacing: 1px;
-    font-weight: 600;
-    position: relative;
-  }
+  .site-header h1 { font-family: 'Cinzel', serif; font-size: clamp(22px, 5vw, 36px); color: var(--gold-bright); }
+  .site-header .subtitle { color: rgba(245,230,200,0.75); font-size: 14px; margin-top: 6px; }
 
-  /* PROGRESS BAR */
   .progress-strip {
-    background: rgba(44,26,14,0.5);
-    border: 1px solid var(--gold);
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
+    background: rgba(44,26,14,0.5); border: 1px solid var(--gold);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
   }
-  .progress-label {
-    color: var(--gold-bright);
-    font-size: 13px;
-    font-weight: 800;
-    white-space: nowrap;
-    font-family: 'Cinzel', serif;
-  }
-  .progress-bar-bg {
-    flex: 1;
-    height: 14px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 7px;
-    overflow: hidden;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
-    border-radius: 7px;
-    transition: width 0.6s cubic-bezier(.4,0,.2,1);
-    width: 0%;
-  }
-  .score-badge {
-    background: var(--gold);
-    color: var(--ink);
-    font-weight: 800;
-    font-size: 13px;
-    border-radius: 20px;
-    padding: 3px 12px;
-    white-space: nowrap;
-    font-family: 'Cinzel', serif;
-  }
+  .progress-bar-bg { flex: 1; height: 14px; background: rgba(255,255,255,0.1); border-radius: 7px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%); width: 0%; transition: width 0.6s ease; }
+  .score-badge { background: var(--gold); color: var(--ink); border-radius: 20px; padding: 3px 12px; font-family: 'Cinzel', serif; font-weight: 800; }
 
-  /* SECTION TABS */
-  .tab-row {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
-  }
+  .tab-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
   .tab-btn {
-    flex: 1;
-    min-width: 120px;
-    padding: 10px 8px;
-    border: 2px solid rgba(212,160,23,0.4);
-    background: rgba(44,26,14,0.5);
-    color: rgba(245,230,200,0.6);
-    border-radius: 10px;
-    font-family: 'Nunito', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: center;
-    line-height: 1.3;
+    flex: 1; min-width: 120px; padding: 10px 8px; border: 2px solid rgba(212,160,23,0.4);
+    background: rgba(44,26,14,0.5); color: rgba(245,230,200,0.6); border-radius: 10px;
+    cursor: pointer; font-weight: 800; font-size: 12px;
   }
-  .tab-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
-  .tab-btn.active {
-    background: linear-gradient(135deg, #2c1a0e, #1a0e30);
-    border-color: var(--gold-bright);
-    color: var(--gold-bright);
-    box-shadow: 0 0 16px rgba(212,160,23,0.3);
-  }
-  .tab-btn .tab-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+  .tab-btn.active { background: linear-gradient(135deg, #2c1a0e, #1a0e30); border-color: var(--gold-bright); color: var(--gold-bright); }
 
-  /* SECTION PANELS */
   .section-panel { display: none; }
   .section-panel.active { display: block; animation: fadeSlide 0.35s ease; }
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* ACTIVITY CARD */
   .activity-card {
-    background: var(--parchment);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 20px var(--shadow);
-    border: 2px solid var(--parchment-dark);
-    position: relative;
-    overflow: hidden;
+    background: var(--parchment); border-radius: 16px; padding: 24px; margin-bottom: 18px;
+    border: 2px solid var(--parchment-dark); position: relative; overflow: hidden;
   }
-  .activity-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
-  }
+  .activity-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+  .activity-title { font-family: 'Cinzel', serif; font-size: 15px; color: var(--blue); margin-bottom: 4px; }
+  .activity-desc { font-size: 13px; color: #555; margin-bottom: 16px; }
 
-  .activity-title {
-    font-family: 'Cinzel', serif;
-    font-size: 15px;
-    color: var(--blue);
-    margin-bottom: 4px;
-    font-weight: 600;
-  }
-  .activity-desc {
-    font-size: 13px;
-    color: #555;
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
-  .activity-desc strong { color: var(--ink); }
+  .reading-box { background: rgba(255,255,255,0.55); border-left: 4px solid var(--gold); padding: 12px 14px; margin-bottom: 14px; font-size: 13px; line-height: 1.7; }
+  .vocab-box { background: #e8f4fd; border: 2px solid var(--blue-light); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; display: flex; gap: 8px; }
 
-  /* READING BOX */
-  .reading-box {
-    background: rgba(255,255,255,0.55);
-    border-left: 4px solid var(--gold);
-    border-radius: 0 8px 8px 0;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #333;
-  }
-  .reading-box em { color: var(--blue); font-style: normal; font-weight: 700; }
-
-  /* VOCAB BOX */
-  .vocab-box {
-    background: linear-gradient(135deg, #e8f4fd, #f0f8ff);
-    border: 2px solid var(--blue-light);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .vocab-box .vocab-icon { font-size: 20px; flex-shrink: 0; }
-  .vocab-box strong { color: var(--blue); }
-
-  /* PYRAMID ACTIVITY */
-  .pyramid-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    margin: 16px 0;
-  }
+  /* PYRAMID Styles */
+  .pyramid-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px 0; }
   .pyramid-level {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    border-radius: 8px;
-    border: 2px dashed rgba(44,26,14,0.3);
-    font-size: 13px;
-    font-weight: 700;
-    color: rgba(44,26,14,0.4);
-    transition: all 0.2s;
-    user-select: none;
-    position: relative;
-    background: rgba(255,255,255,0.4);
-    min-height: 40px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 8px;
+    border: 2px dashed rgba(44,26,14,0.3); font-size: 13px; font-weight: 700; color: rgba(44,26,14,0.4);
+    background: rgba(255,255,255,0.4); min-height: 40px; transition: 0.2s;
   }
-  .pyramid-level:hover { border-color: var(--blue); background: rgba(45,106,191,0.08); }
-  .pyramid-level.filled {
-    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-    border: 2px solid var(--gold);
-    color: var(--ink);
-    animation: popIn 0.3s cubic-bezier(.4,0,.2,1);
-  }
-  .pyramid-level.correct-py { background: linear-gradient(135deg, #a8e6cf, #27ae60); border-color: var(--correct); color: white; }
-  .pyramid-level.wrong-py { background: linear-gradient(135deg, #ffb3b3, #e74c3c); border-color: var(--wrong); color: white; }
-  @keyframes popIn {
-    0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); }
-  }
-  .pyramid-1 { width: 120px; }
-  .pyramid-2 { width: 220px; }
-  .pyramid-3 { width: 310px; }
-  .pyramid-4 { width: 400px; max-width: 100%; }
+  .pyramid-level.active-slot { border-color: var(--blue-light); background: #fff; box-shadow: 0 0 10px var(--blue-light); }
+  .pyramid-level.filled { background: var(--gold-bright); color: var(--ink); border-style: solid; }
+  .pyramid-1 { width: 120px; } .pyramid-2 { width: 220px; } .pyramid-3 { width: 310px; } .pyramid-4 { width: 400px; }
 
-  .word-bank {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin: 12px 0;
-  }
-  .word-chip {
-    background: white;
-    border: 2px solid var(--blue-light);
-    border-radius: 20px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--blue);
-    cursor: pointer;
-    transition: all 0.15s;
-    user-select: none;
-  }
-  .word-chip:hover { background: var(--blue-light); color: white; transform: scale(1.05); }
-  .word-chip.used { opacity: 0.35; pointer-events: none; text-decoration: line-through; }
-
-  /* MULTIPLE CHOICE */
-  .mc-question { margin-bottom: 18px; }
-  .mc-q-text { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 10px; line-height: 1.5; }
-  .mc-options { display: flex; flex-direction: column; gap: 7px; }
-  .mc-opt {
-    background: white;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-weight: 600;
-    color: #444;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .mc-opt:hover { border-color: var(--blue-light); background: rgba(45,106,191,0.06); }
-  .mc-opt.selected-correct {
-    background: rgba(39,174,96,0.1);
-    border-color: var(--correct);
-    color: var(--correct);
-    pointer-events: none;
-  }
-  .mc-opt.selected-wrong {
-    background: rgba(231,76,60,0.1);
-    border-color: var(--wrong);
-    color: var(--wrong);
-    pointer-events: none;
-  }
-  .mc-opt.reveal-correct {
-    background: rgba(39,174,96,0.06);
-    border-color: rgba(39,174,96,0.4);
-    color: var(--correct);
-    pointer-events: none;
-  }
-  .mc-opt.locked { pointer-events: none; }
-  .opt-letter {
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: #eee;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 800;
-    flex-shrink: 0;
-  }
-  .selected-correct .opt-letter { background: var(--correct); color: white; }
-  .selected-wrong .opt-letter { background: var(--wrong); color: white; }
-  .reveal-correct .opt-letter { background: rgba(39,174,96,0.3); color: var(--correct); }
-
-  /* VENN DIAGRAM */
-  .venn-container { position: relative; width: 100%; min-height: 220px; margin: 12px 0; }
-  .venn-svg { width: 100%; height: 200px; }
-  .venn-drop-zones {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .venn-zone {
-    background: rgba(255,255,255,0.5);
-    border: 2px dashed rgba(44,26,14,0.25);
-    border-radius: 10px;
-    padding: 8px;
-    min-height: 80px;
-    font-size: 11px;
-    font-weight: 700;
-    text-align: center;
-  }
-  .venn-zone-title {
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 6px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgba(0,0,0,0.1);
-  }
-  .venn-zone:nth-child(1) .venn-zone-title { color: var(--red); }
-  .venn-zone:nth-child(2) .venn-zone-title { color: var(--teal); }
-  .venn-zone:nth-child(3) .venn-zone-title { color: var(--blue); }
+  /* VENN Styles */
+  .venn-drop-zones { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .venn-zone { background: rgba(255,255,255,0.5); border: 2px dashed rgba(44,26,14,0.25); border-radius: 10px; padding: 8px; min-height: 100px; cursor: pointer; }
+  .venn-zone.active-slot { border-color: var(--teal); background: #fff; }
+  .venn-zone-title { font-size: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; border-bottom: 1px solid #ccc; }
   .venn-items { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
-  .venn-fact-chip {
-    background: white;
-    border: 1.5px solid #ccc;
-    border-radius: 14px;
-    padding: 3px 8px;
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s;
-    color: #444;
-  }
-  .venn-fact-chip:hover { transform: scale(1.05); }
-  .venn-fact-chip.placed { opacity: 0.5; }
-  .venn-placed-chip {
-    display: inline-flex; align-items: center; gap: 3px;
-    background: var(--parchment-dark);
-    border: 1.5px solid rgba(44,26,14,0.3);
-    border-radius: 12px;
-    padding: 3px 7px;
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--ink);
-    margin: 2px;
-    cursor: pointer;
-  }
-  .venn-placed-chip .remove-x { color: var(--red); font-weight: 900; margin-left: 2px; }
 
-  /* MATCHING */
-  .match-container { display: flex; flex-direction: column; gap: 10px; }
-  .match-row {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 8px;
-    align-items: center;
-  }
-  .match-term {
-    background: linear-gradient(135deg, #2c1a0e, #1a0e30);
-    color: var(--gold-bright);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-  }
-  .match-arrow { color: var(--gold); font-size: 18px; text-align: center; }
-  .match-def-slot {
-    background: white;
-    border: 2px dashed #ccc;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #888;
-    text-align: center;
-    cursor: pointer;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-  .match-def-slot:hover { border-color: var(--teal); background: rgba(26,122,110,0.05); }
-  .match-def-slot.filled {
-    background: rgba(26,122,110,0.08);
-    border-color: var(--teal);
-    border-style: solid;
-    color: var(--ink);
-  }
-  .match-def-slot.match-correct { background: rgba(39,174,96,0.12); border-color: var(--correct); border-style: solid; color: var(--correct); }
-  .match-def-slot.match-wrong { background: rgba(231,76,60,0.1); border-color: var(--wrong); border-style: solid; color: var(--wrong); }
+  /* MATCHING Styles */
+  .match-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .match-term { background: #2c1a0e; color: var(--gold-bright); border-radius: 10px; padding: 10px; font-size: 12px; font-family: 'Cinzel'; text-align: center; }
+  .match-def-slot { background: white; border: 2px dashed #ccc; border-radius: 10px; min-height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; text-align: center; }
+  .match-def-slot.active-slot { border-color: var(--teal); background: #f0fdfa; }
+  .match-def-slot.filled { border-color: var(--teal); border-style: solid; }
 
-  .def-bank {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 12px 0;
-    background: rgba(255,255,255,0.4);
-    border-radius: 10px;
-    padding: 12px;
-    border: 1px dashed rgba(44,26,14,0.2);
+  /* Chips */
+  .word-bank, .def-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0; }
+  .word-chip, .def-chip, .venn-fact-chip {
+    background: white; border: 2px solid var(--blue-light); border-radius: 20px; padding: 6px 14px;
+    font-size: 13px; font-weight: 700; color: var(--blue); cursor: pointer; user-select: none;
   }
-  .def-chip {
-    background: white;
-    border: 2px solid var(--teal);
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--teal);
-    cursor: pointer;
-    transition: all 0.15s;
-    line-height: 1.3;
-    text-align: center;
-  }
-  .def-chip:hover { background: var(--teal); color: white; transform: scale(1.03); }
-  .def-chip.used { opacity: 0.3; pointer-events: none; }
+  .word-chip.selected, .def-chip.selected, .venn-fact-chip.selected { background: var(--blue-light); color: white; transform: scale(1.1); }
+  .word-chip.used, .def-chip.used, .venn-fact-chip.used { opacity: 0.3; pointer-events: none; text-decoration: line-through; }
 
-  /* BUTTONS */
-  .btn-check {
-    background: linear-gradient(135deg, var(--blue), var(--blue-light));
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 11px 24px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: 'Nunito', sans-serif;
-    box-shadow: 0 4px 14px rgba(26,58,110,0.3);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 12px;
-  }
-  .btn-check:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26,58,110,0.4); }
-  .btn-check:active { transform: translateY(0); }
-  .btn-check:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  /* UI Buttons */
+  .btn-check { background: var(--blue); color: white; border: none; border-radius: 10px; padding: 11px 24px; cursor: pointer; font-weight: 800; margin-top: 12px; }
+  .btn-reset { background: transparent; color: #888; border: 1.5px solid #ccc; border-radius: 8px; padding: 8px 16px; margin-left: 8px; cursor: pointer; }
+  .feedback-msg { border-radius: 10px; padding: 10px; margin-top: 12px; display: none; font-weight: 700; font-size: 13px; }
+  .feedback-msg.show { display: block; }
+  .correct { background: #d1fae5; color: #065f46; }
+  .wrong { background: #fee2e2; color: #991b1b; }
 
-  .btn-reset {
-    background: transparent;
-    color: #888;
-    border: 1.5px solid #ccc;
-    border-radius: 8px;
-    padding: 8px 16px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: 'Nunito', sans-serif;
-    margin-top: 8px;
-    margin-left: 8px;
-    transition: all 0.15s;
-  }
-  .btn-reset:hover { border-color: var(--red); color: var(--red); }
+  /* MC Quiz */
+  .mc-opt { background: white; border: 2px solid #ddd; border-radius: 10px; padding: 10px; cursor: pointer; margin-bottom: 7px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .mc-opt:hover { border-color: var(--blue-light); }
+  .mc-opt.selected-correct { background: #dcfce7; border-color: var(--correct); color: var(--correct); }
+  .mc-opt.selected-wrong { background: #fee2e2; border-color: var(--wrong); color: var(--wrong); }
+  .opt-letter { width: 24px; height: 24px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
 
-  /* FEEDBACK */
-  .feedback-msg {
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 12px;
-    display: none;
-    align-items: center;
-    gap: 8px;
-    animation: popIn 0.3s ease;
-  }
-  .feedback-msg.show { display: flex; }
-  .feedback-msg.correct { background: rgba(39,174,96,0.12); color: var(--correct); border: 1.5px solid rgba(39,174,96,0.3); }
-  .feedback-msg.partial { background: rgba(212,160,23,0.12); color: #a07010; border: 1.5px solid rgba(212,160,23,0.4); }
-  .feedback-msg.wrong { background: rgba(231,76,60,0.1); color: var(--wrong); border: 1.5px solid rgba(231,76,60,0.3); }
-
-  /* SECTION COMPLETE */
-  .section-complete {
-    background: linear-gradient(135deg, #f0c040, #d4a017);
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
-    display: none;
-    animation: popIn 0.4s ease;
-  }
-  .section-complete.show { display: block; }
-  .section-complete h3 { font-family: 'Cinzel', serif; font-size: 20px; color: var(--ink); }
-  .section-complete p { font-size: 14px; color: rgba(44,26,14,0.7); margin-top: 6px; }
-
-  /* NAV BUTTONS */
-  .nav-row {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 20px;
-    flex-wrap: wrap;
-  }
-  .nav-btn {
-    background: rgba(44,26,14,0.5);
-    color: var(--gold-bright);
-    border: 2px solid var(--gold);
-    border-radius: 10px;
-    padding: 10px 22px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    transition: all 0.2s;
-  }
-  .nav-btn:hover { background: var(--gold); color: var(--ink); }
-
-  /* CONFETTI */
-  .confetti-piece {
-    position: fixed;
-    width: 10px; height: 10px;
-    border-radius: 2px;
-    animation: confettiFall linear forwards;
-    pointer-events: none;
-    z-index: 9999;
-  }
-  @keyframes confettiFall {
-    0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-  }
-
-  /* TROPHY FINAL */
-  .trophy-card {
-    background: linear-gradient(135deg, #2c1a0e, #1a0e30);
-    border: 3px solid var(--gold-bright);
-    border-radius: 20px;
-    padding: 40px 24px;
-    text-align: center;
-    display: none;
-  }
-  .trophy-card.show { display: block; animation: popIn 0.5s ease; }
-  .trophy-card .trophy-icon { font-size: 72px; display: block; margin-bottom: 12px; }
-  .trophy-card h2 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 28px; text-shadow: 0 2px 12px rgba(212,160,23,0.5); }
-  .trophy-card p { color: rgba(245,230,200,0.8); font-size: 16px; margin-top: 10px; }
-  .trophy-card .final-score { font-family: 'Cinzel', serif; font-size: 48px; color: var(--gold-bright); display: block; margin: 16px 0; }
-
-  @media (max-width: 480px) {
-    .match-row { grid-template-columns: 1fr; }
-    .match-arrow { display: none; }
-    .pyramid-4 { width: 100%; }
-  }
+  /* Trophy */
+  .trophy-card { background: #2c1a0e; border: 3px solid var(--gold-bright); border-radius: 20px; padding: 40px; text-align: center; display: none; }
+  .trophy-card.show { display: block; }
+  .final-score { font-size: 48px; color: var(--gold-bright); display: block; margin: 20px 0; font-family: 'Cinzel'; }
 </style>
 </head>
 <body>
 <div class="stars"></div>
 <div class="app-wrapper">
-
   <header class="site-header">
     <h1>⚔️ Ancient Civilizations Explorer ⚔️</h1>
-    <p class="subtitle">Social Organization &amp; Beliefs Across History</p>
+    <p class="subtitle">Social Organization & Beliefs Across History</p>
   </header>
 
   <div class="progress-strip">
-    <span class="progress-label">QUEST PROGRESS</span>
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="progressFill"></div>
-    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
     <span class="score-badge" id="scoreBadge">0 pts</span>
   </div>
 
   <div class="tab-row">
-    <button class="tab-btn active" onclick="showTab(0)" id="tab0">
-      <span class="tab-icon">🏰</span>Medieval England
-    </button>
-    <button class="tab-btn" onclick="showTab(1)" id="tab1">
-      <span class="tab-icon">🏛️</span>Ancient Rome
-    </button>
-    <button class="tab-btn" onclick="showTab(2)" id="tab2">
-      <span class="tab-icon">🐢</span>Six Nations
-    </button>
-    <button class="tab-btn" onclick="showTab(3)" id="tab3">
-      <span class="tab-icon">☯️</span>Beliefs &amp; Religion
-    </button>
-    <button class="tab-btn" onclick="showTab(4)" id="tab4">
-      <span class="tab-icon">🏆</span>Final Challenge
-    </button>
+    <button class="tab-btn active" onclick="showTab(0)">🏰 Medieval England</button>
+    <button class="tab-btn" onclick="showTab(1)">🏛️ Ancient Rome</button>
+    <button class="tab-btn" onclick="showTab(2)">🐢 Six Nations</button>
+    <button class="tab-btn" onclick="showTab(3)">☯️ Beliefs</button>
+    <button class="tab-btn" onclick="showTab(4)">🏆 Final</button>
   </div>
 
-  <!-- =================== SECTION 0: MEDIEVAL ENGLAND =================== -->
   <div class="section-panel active" id="panel0">
-
     <div class="activity-card">
-      <div class="activity-title">📖 Read &amp; Learn</div>
-      <div class="activity-desc">Read the passage carefully before answering the questions below.</div>
+      <div class="activity-title">📖 Read & Learn</div>
       <div class="reading-box">
-        Medieval England's social organization focused on <em>land ownership</em>. Peasants and workers would receive a piece of land called a <em>fief</em> in return for serving a lord or king. This type of social organization is known as <em>feudalism</em>.<br><br>
-        Medieval England had a <em>hierarchy</em> — this means some people are ranked higher than others. The <em>King</em> held the highest authority, followed by the <em>noblemen</em>, <em>lords</em>, and finally <em>peasants</em>. Men typically had more power than women.
-      </div>
-      <div class="vocab-box">
-        <span class="vocab-icon">📚</span>
-        <div><strong>Feudalism</strong> = a society organized based on land ownership &nbsp;|&nbsp; <strong>Fief</strong> = a piece of land given to a worker in a feudal society</div>
+        Medieval England's social organization focused on <em>land ownership</em>. This is known as <em>feudalism</em>. The <em>King</em> held the highest authority, followed by <em>noblemen</em>, <em>lords</em>, and <em>peasants</em>.
       </div>
     </div>
-
     <div class="activity-card">
       <div class="activity-title">🏔️ Activity 1 — Build the Pyramid!</div>
-      <div class="activity-desc">Click a level in the pyramid, then click a name from the word bank to fill it in. Who sits at the top? 👑</div>
-
+      <div class="activity-desc">Click a level, then click a word.</div>
       <div class="pyramid-wrap">
-        <div class="pyramid-level pyramid-1" id="plevel0" onclick="selectPyramidLevel(0)">Click to fill</div>
-        <div class="pyramid-level pyramid-2" id="plevel1" onclick="selectPyramidLevel(1)">Click to fill</div>
-        <div class="pyramid-level pyramid-3" id="plevel2" onclick="selectPyramidLevel(2)">Click to fill</div>
-        <div class="pyramid-level pyramid-4" id="plevel3" onclick="selectPyramidLevel(3)">Click to fill</div>
+        <div class="pyramid-level pyramid-1" id="pSlot0" onclick="handleSlotClick('pyramid', 0)">Click to fill</div>
+        <div class="pyramid-level pyramid-2" id="pSlot1" onclick="handleSlotClick('pyramid', 1)">Click to fill</div>
+        <div class="pyramid-level pyramid-3" id="pSlot2" onclick="handleSlotClick('pyramid', 2)">Click to fill</div>
+        <div class="pyramid-level pyramid-4" id="pSlot3" onclick="handleSlotClick('pyramid', 3)">Click to fill</div>
       </div>
-
-      <div class="word-bank" id="pyramidWordBank">
-        <div class="word-chip" onclick="fillPyramid('King')">👑 King</div>
-        <div class="word-chip" onclick="fillPyramid('Noblemen')">🎖️ Noblemen</div>
-        <div class="word-chip" onclick="fillPyramid('Lords')">⚔️ Lords</div>
-        <div class="word-chip" onclick="fillPyramid('Peasants')">🌾 Peasants</div>
+      <div class="word-bank">
+        <div class="word-chip" id="pChip0" onclick="handleItemSelect('pyramid', 0, 'King')">👑 King</div>
+        <div class="word-chip" id="pChip1" onclick="handleItemSelect('pyramid', 1, 'Noblemen')">🎖️ Noblemen</div>
+        <div class="word-chip" id="pChip2" onclick="handleItemSelect('pyramid', 2, 'Lords')">⚔️ Lords</div>
+        <div class="word-chip" id="pChip3" onclick="handleItemSelect('pyramid', 3, 'Peasants')">🌾 Peasants</div>
       </div>
-
-      <button class="btn-check" onclick="checkPyramid()">✅ Check My Pyramid</button>
-      <button class="btn-reset" onclick="resetPyramid()">↺ Reset</button>
-      <div class="feedback-msg" id="pyramidFeedback"></div>
-    </div>
-
-    <div class="activity-card">
-      <div class="activity-title">🧠 Activity 2 — Quick Quiz</div>
-      <div class="activity-desc">Choose the best answer for each question.</div>
-
-      <div class="mc-question" id="mc0_0">
-        <div class="mc-q-text">1. What is a <strong>fief</strong>?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(0,0,0,false)"><span class="opt-letter">A</span> A type of castle</div>
-          <div class="mc-opt" onclick="answerMC(0,0,1,true)"><span class="opt-letter">B</span> A piece of land given to a worker by a lord or king</div>
-          <div class="mc-opt" onclick="answerMC(0,0,2,false)"><span class="opt-letter">C</span> A type of weapon used in battles</div>
-          <div class="mc-opt" onclick="answerMC(0,0,3,false)"><span class="opt-letter">D</span> A kind of tax paid to the king</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mc0_1">
-        <div class="mc-q-text">2. What does <strong>feudalism</strong> mean?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(0,1,0,false)"><span class="opt-letter">A</span> A society ruled only by women</div>
-          <div class="mc-opt" onclick="answerMC(0,1,1,false)"><span class="opt-letter">B</span> A society where everyone is equal</div>
-          <div class="mc-opt" onclick="answerMC(0,1,2,true)"><span class="opt-letter">C</span> A society organized based on land ownership</div>
-          <div class="mc-opt" onclick="answerMC(0,1,3,false)"><span class="opt-letter">D</span> A type of government with no king</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mc0_2">
-        <div class="mc-q-text">3. In Medieval England, who held the <strong>highest authority</strong>?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(0,2,0,false)"><span class="opt-letter">A</span> Peasants</div>
-          <div class="mc-opt" onclick="answerMC(0,2,1,false)"><span class="opt-letter">B</span> Lords</div>
-          <div class="mc-opt" onclick="answerMC(0,2,2,false)"><span class="opt-letter">C</span> Noblemen</div>
-          <div class="mc-opt" onclick="answerMC(0,2,3,true)"><span class="opt-letter">D</span> The King</div>
-        </div>
-      </div>
-
-      <div class="feedback-msg" id="sec0QuizFeedback"></div>
-    </div>
-
-    <div class="nav-row">
-      <button class="nav-btn" onclick="showTab(1)">Next: Ancient Rome →</button>
+      <button class="btn-check" onclick="checkPyramid()">✅ Check Pyramid</button>
+      <div id="pFeedback" class="feedback-msg"></div>
     </div>
   </div>
 
-  <!-- =================== SECTION 1: ANCIENT ROME =================== -->
   <div class="section-panel" id="panel1">
-
     <div class="activity-card">
-      <div class="activity-title">📖 Read &amp; Learn</div>
-      <div class="reading-box">
-        Like Medieval England, Ancient Rome had a <em>hierarchy</em> too. People were assigned to a class at birth — and it was nearly impossible to change. The <em>Emperor</em> held the highest status, followed by <em>wealthy landowners</em>, <em>common people</em>, and finally <em>slaves</em>.<br><br>
-        Upper class people were called <em>Patricians</em>. Lower class people (slaves and commoners) were called <em>Plebeians</em>.<br><br>
-        Women had very few rights. Only male citizens could vote. Slaves were not considered citizens — they were treated as property.
+      <div class="activity-title">⚖️ Activity 4 — Venn Diagram</div>
+      <div class="activity-desc">Click a fact, then click a zone.</div>
+      <div class="word-bank">
+        <div class="venn-fact-chip" id="vChip0" onclick="handleItemSelect('venn', 0, 'Used Slaves')">Used Slaves</div>
+        <div class="venn-fact-chip" id="vChip1" onclick="handleItemSelect('venn', 1, 'Hierarchy')">Hierarchy</div>
+        <div class="venn-fact-chip" id="vChip2" onclick="handleItemSelect('venn', 2, 'Feudalism')">Feudalism</div>
       </div>
-      <div class="vocab-box">
-        <span class="vocab-icon">📚</span>
-        <div><strong>Patrician</strong> = upper class &nbsp;|&nbsp; <strong>Plebeian</strong> = lower class (commoners &amp; slaves)</div>
-      </div>
-    </div>
-
-    <div class="activity-card">
-      <div class="activity-title">🔍 Activity 3 — Patrician or Plebeian?</div>
-      <div class="activity-desc">Click each person below and decide: are they a <strong>Patrician</strong> (upper class) or <strong>Plebeian</strong> (lower class)?</div>
-
-      <div id="patPleb" style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-      </div>
-
-      <button class="btn-check" onclick="checkPatPleb()">✅ Check Answers</button>
-      <div class="feedback-msg" id="patPlebFeedback"></div>
-    </div>
-
-    <div class="activity-card">
-      <div class="activity-title">⚖️ Activity 4 — Compare the Civilizations</div>
-      <div class="activity-desc">Sort each fact into the correct section of the Venn diagram. Click a fact, then click where it belongs.</div>
-
-      <div class="word-bank" id="vennBank" style="margin-bottom:12px;"></div>
-
       <div class="venn-drop-zones">
-        <div class="venn-zone">
-          <div class="venn-zone-title">🏛️ Only Ancient Rome</div>
-          <div class="venn-items" id="vennZone0"></div>
-        </div>
-        <div class="venn-zone">
-          <div class="venn-zone-title">⭐ Both</div>
-          <div class="venn-items" id="vennZone1"></div>
-        </div>
-        <div class="venn-zone">
-          <div class="venn-zone-title">🏰 Only Medieval England</div>
-          <div class="venn-items" id="vennZone2"></div>
-        </div>
+        <div class="venn-zone" id="vSlotRome" onclick="handleSlotClick('venn', 'Rome')"><div class="venn-zone-title">Rome</div><div id="zRome"></div></div>
+        <div class="venn-zone" id="vSlotBoth" onclick="handleSlotClick('venn', 'Both')"><div class="venn-zone-title">Both</div><div id="zBoth"></div></div>
+        <div class="venn-zone" id="vSlotEngland" onclick="handleSlotClick('venn', 'England')"><div class="venn-zone-title">England</div><div id="zEngland"></div></div>
       </div>
-
-      <button class="btn-check" onclick="checkVenn()">✅ Check Venn Diagram</button>
-      <button class="btn-reset" onclick="resetVenn()">↺ Reset</button>
-      <div class="feedback-msg" id="vennFeedback"></div>
-    </div>
-
-    <div class="nav-row">
-      <button class="nav-btn" onclick="showTab(0)">← Medieval England</button>
-      <button class="nav-btn" onclick="showTab(2)">Next: Six Nations →</button>
+      <button class="btn-check" onclick="checkVenn()">✅ Check Venn</button>
+      <div id="vFeedback" class="feedback-msg"></div>
     </div>
   </div>
 
-  <!-- =================== SECTION 2: SIX NATIONS =================== -->
   <div class="section-panel" id="panel2">
-
-    <div class="activity-card">
-      <div class="activity-title">📖 Read &amp; Learn</div>
-      <div class="reading-box">
-        The Six Nations were organized into <em>clans</em> — groups of extended family members. Each clan was led by a <em>clan mother</em>, typically the oldest woman in the clan. The clan mother made important decisions, assigned names to members, and chose the male leader called the <em>hoyaneh</em>.<br><br>
-        Clans are named after animals: Turtle, Bear, Wolf, Heron, and others. After marriage, husbands moved into the wife's family's longhouse. Travellers were welcomed by members of their same clan across different communities.
-      </div>
-      <div class="vocab-box">
-        <span class="vocab-icon">📚</span>
-        <div><strong>Clan</strong> = a group of extended family members &nbsp;|&nbsp; <strong>Hoyaneh</strong> = the male leader chosen by the clan mother &nbsp;|&nbsp; <strong>Haudenosaunee</strong> = another name for the Six Nations people</div>
-      </div>
-    </div>
-
     <div class="activity-card">
       <div class="activity-title">🐢 Activity 5 — Clan Mother Quick Quiz</div>
-
-      <div class="mc-question" id="mc2_0">
-        <div class="mc-q-text">1. Who was the leader of each clan in the Six Nations?</div>
+      <div class="mc-question">
+        <div class="mc-q-text">1. Who was the leader of each clan?</div>
         <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(2,0,0,false)"><span class="opt-letter">A</span> The eldest man</div>
-          <div class="mc-opt" onclick="answerMC(2,0,1,true)"><span class="opt-letter">B</span> The clan mother (typically the oldest woman)</div>
-          <div class="mc-opt" onclick="answerMC(2,0,2,false)"><span class="opt-letter">C</span> A king chosen by warriors</div>
-          <div class="mc-opt" onclick="answerMC(2,0,3,false)"><span class="opt-letter">D</span> The hoyaneh</div>
+          <div class="mc-opt" onclick="checkMC(this, true)"><span class="opt-letter">A</span> Clan Mother</div>
+          <div class="mc-opt" onclick="checkMC(this, false)"><span class="opt-letter">B</span> King</div>
         </div>
       </div>
-
-      <div class="mc-question" id="mc2_1">
-        <div class="mc-q-text">2. What is the <strong>hoyaneh</strong>?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(2,1,0,false)"><span class="opt-letter">A</span> A type of longhouse</div>
-          <div class="mc-opt" onclick="answerMC(2,1,1,false)"><span class="opt-letter">B</span> A clan animal symbol</div>
-          <div class="mc-opt" onclick="answerMC(2,1,2,true)"><span class="opt-letter">C</span> The male clan leader chosen by the clan mother</div>
-          <div class="mc-opt" onclick="answerMC(2,1,3,false)"><span class="opt-letter">D</span> Another name for a fief</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mc2_2">
-        <div class="mc-q-text">3. After marriage in Six Nations culture, who moved into whose home?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(2,2,0,true)"><span class="opt-letter">A</span> The husband moved into the wife's family's longhouse</div>
-          <div class="mc-opt" onclick="answerMC(2,2,1,false)"><span class="opt-letter">B</span> The wife moved into the husband's family's longhouse</div>
-          <div class="mc-opt" onclick="answerMC(2,2,2,false)"><span class="opt-letter">C</span> Both built a new separate home</div>
-          <div class="mc-opt" onclick="answerMC(2,2,3,false)"><span class="opt-letter">D</span> They lived in separate clans</div>
-        </div>
-      </div>
-
-      <div class="feedback-msg" id="sec2QuizFeedback"></div>
-    </div>
-
-    <div class="activity-card">
-      <div class="activity-title">🌟 Activity 6 — Clan Mother Duties</div>
-      <div class="activity-desc">Which of the following were <strong>duties of the clan mother</strong>? Select all that apply, then check!</div>
-
-      <div id="clanDuties" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;"></div>
-      <button class="btn-check" onclick="checkClanDuties()">✅ Check Answers</button>
-      <div class="feedback-msg" id="clanDutiesFeedback"></div>
-    </div>
-
-    <div class="nav-row">
-      <button class="nav-btn" onclick="showTab(1)">← Ancient Rome</button>
-      <button class="nav-btn" onclick="showTab(3)">Next: Beliefs &amp; Religion →</button>
+      <div id="qFeedback" class="feedback-msg"></div>
     </div>
   </div>
 
-  <!-- =================== SECTION 3: BELIEFS =================== -->
   <div class="section-panel" id="panel3">
-
     <div class="activity-card">
-      <div class="activity-title">📖 Read &amp; Learn — Ancient China</div>
-      <div class="reading-box">
-        The three main belief systems of Ancient China were <em>Confucianism</em>, <em>Taoism</em>, and <em>Buddhism</em>.<br><br>
-        <strong>Confucianism</strong> was based on the teachings of Confucius. It focused on morals and how to treat others — "treat others the way you would like to be treated." It guided how the government should be structured.<br><br>
-        <strong>Taoism</strong> is more spiritual than Confucianism. It focuses on the relationship between humans and the natural environment.<br><br>
-        <strong>Buddhism</strong> was founded by Siddhartha Gautama. It focuses on achieving <em>enlightenment</em> through meditation, learning, and practice.
+      <div class="activity-title">☯️ Activity 7 — Match the Belief</div>
+      <div class="def-bank">
+        <div class="def-chip" id="mChip0" onclick="handleItemSelect('match', 0, 'Morals & Order')">Morals & Order</div>
+        <div class="def-chip" id="mChip1" onclick="handleItemSelect('match', 1, 'Nature Harmony')">Nature Harmony</div>
+        <div class="def-chip" id="mChip2" onclick="handleItemSelect('match', 2, 'Enlightenment')">Enlightenment</div>
       </div>
-      <div class="reading-box" style="margin-top:10px;">
-        In <strong>Medieval England</strong>, Christianity was the main religion. Christians attended church services called <em>Mass</em> and learned about Jesus Christ.<br><br>
-        In <strong>Ancient Rome</strong>, people worshipped many gods and goddesses — this is called <em>polytheism</em>. Major Roman gods included Jupiter, Juno, and Minerva.<br><br>
-        The <strong>Inuit</strong> practiced <em>animism</em> (belief that all living and non-living things have a spirit) and <em>shamanism</em> (religious leaders called Shamans communicated with the spirit world).<br><br>
-        The <strong>Six Nations</strong> had diverse beliefs — some clans believed the earth was formed on a turtle's back, calling North America "Turtle Island."
+      <div class="match-row">
+        <div class="match-term">Confucianism</div><div class="match-def-slot" id="mSlot0" onclick="handleSlotClick('match', 0)">Click to match</div>
       </div>
-    </div>
-
-    <div class="activity-card">
-      <div class="activity-title">☯️ Activity 7 — Match the Belief System</div>
-      <div class="activity-desc">Drag (or click) the descriptions from the bank to match each belief system. Click a description, then click the matching slot.</div>
-
-      <div class="def-bank" id="defBank7"></div>
-      <div class="match-container" id="matchContainer7"></div>
-
-      <button class="btn-check" onclick="checkMatch7()">✅ Check Matches</button>
-      <button class="btn-reset" onclick="resetMatch7()">↺ Reset</button>
-      <div class="feedback-msg" id="match7Feedback"></div>
-    </div>
-
-    <div class="activity-card">
-      <div class="activity-title">🏛️ Activity 8 — Medieval England vs Ancient Rome Religion</div>
-
-      <div class="mc-question" id="mc3_0">
-        <div class="mc-q-text">1. What is <strong>polytheism</strong>?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(3,0,0,false)"><span class="opt-letter">A</span> Belief in only one god</div>
-          <div class="mc-opt" onclick="answerMC(3,0,1,true)"><span class="opt-letter">B</span> Belief in more than one god</div>
-          <div class="mc-opt" onclick="answerMC(3,0,2,false)"><span class="opt-letter">C</span> Belief that the earth has no spirit</div>
-          <div class="mc-opt" onclick="answerMC(3,0,3,false)"><span class="opt-letter">D</span> A type of church service</div>
-        </div>
+      <div class="match-row">
+        <div class="match-term">Taoism</div><div class="match-def-slot" id="mSlot1" onclick="handleSlotClick('match', 1)">Click to match</div>
       </div>
-
-      <div class="mc-question" id="mc3_1">
-        <div class="mc-q-text">2. Which civilization practiced <strong>polytheism</strong>?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(3,1,0,true)"><span class="opt-letter">A</span> Ancient Rome</div>
-          <div class="mc-opt" onclick="answerMC(3,1,1,false)"><span class="opt-letter">B</span> Medieval England</div>
-          <div class="mc-opt" onclick="answerMC(3,1,2,false)"><span class="opt-letter">C</span> Six Nations</div>
-          <div class="mc-opt" onclick="answerMC(3,1,3,false)"><span class="opt-letter">D</span> Ancient China</div>
-        </div>
+      <div class="match-row">
+        <div class="match-term">Buddhism</div><div class="match-def-slot" id="mSlot2" onclick="handleSlotClick('match', 2)">Click to match</div>
       </div>
-
-      <div class="mc-question" id="mc3_2">
-        <div class="mc-q-text">3. What is <strong>animism</strong>?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(3,2,0,false)"><span class="opt-letter">A</span> A belief that only animals have souls</div>
-          <div class="mc-opt" onclick="answerMC(3,2,1,false)"><span class="opt-letter">B</span> A type of Buddhist meditation</div>
-          <div class="mc-opt" onclick="answerMC(3,2,2,true)"><span class="opt-letter">C</span> The belief that all living and non-living things have a spirit</div>
-          <div class="mc-opt" onclick="answerMC(3,2,3,false)"><span class="opt-letter">D</span> A form of Roman government</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mc3_3">
-        <div class="mc-q-text">4. What did the Haudenosaunee (Six Nations) call North America?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC(3,3,0,false)"><span class="opt-letter">A</span> Bear Island</div>
-          <div class="mc-opt" onclick="answerMC(3,3,1,true)"><span class="opt-letter">B</span> Turtle Island</div>
-          <div class="mc-opt" onclick="answerMC(3,3,2,false)"><span class="opt-letter">C</span> Wolf Island</div>
-          <div class="mc-opt" onclick="answerMC(3,3,3,false)"><span class="opt-letter">D</span> Heron Island</div>
-        </div>
-      </div>
-
-      <div class="feedback-msg" id="sec3QuizFeedback"></div>
-    </div>
-
-    <div class="nav-row">
-      <button class="nav-btn" onclick="showTab(2)">← Six Nations</button>
-      <button class="nav-btn" onclick="showTab(4)">Final Challenge →</button>
+      <button class="btn-check" onclick="checkMatch()">✅ Check Matches</button>
+      <div id="mFeedback" class="feedback-msg"></div>
     </div>
   </div>
 
-  <!-- =================== SECTION 4: FINAL CHALLENGE =================== -->
   <div class="section-panel" id="panel4">
-
-    <div class="activity-card">
-      <div class="activity-title">🏆 Final Challenge — Master Test</div>
-      <div class="activity-desc">You've studied all the civilizations! Now put your knowledge to the ultimate test. Answer all 6 questions to earn your Explorer Trophy!</div>
-
-      <div class="mc-question" id="mcF_0">
-        <div class="mc-q-text">1. Which civilization organized society using clans led by clan mothers?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC('F',0,0,false)"><span class="opt-letter">A</span> Ancient Rome</div>
-          <div class="mc-opt" onclick="answerMC('F',0,1,false)"><span class="opt-letter">B</span> Medieval England</div>
-          <div class="mc-opt" onclick="answerMC('F',0,2,true)"><span class="opt-letter">C</span> Six Nations</div>
-          <div class="mc-opt" onclick="answerMC('F',0,3,false)"><span class="opt-letter">D</span> Ancient China</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mcF_1">
-        <div class="mc-q-text">2. Buddhism was founded by which person?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC('F',1,0,false)"><span class="opt-letter">A</span> Confucius</div>
-          <div class="mc-opt" onclick="answerMC('F',1,1,false)"><span class="opt-letter">B</span> Jupiter</div>
-          <div class="mc-opt" onclick="answerMC('F',1,2,true)"><span class="opt-letter">C</span> Siddhartha Gautama</div>
-          <div class="mc-opt" onclick="answerMC('F',1,3,false)"><span class="opt-letter">D</span> Jesus Christ</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mcF_2">
-        <div class="mc-q-text">3. In Ancient Rome, what were lower class people (slaves and commoners) called?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC('F',2,0,false)"><span class="opt-letter">A</span> Patricians</div>
-          <div class="mc-opt" onclick="answerMC('F',2,1,true)"><span class="opt-letter">B</span> Plebeians</div>
-          <div class="mc-opt" onclick="answerMC('F',2,2,false)"><span class="opt-letter">C</span> Peasants</div>
-          <div class="mc-opt" onclick="answerMC('F',2,3,false)"><span class="opt-letter">D</span> Lords</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mcF_3">
-        <div class="mc-q-text">4. Which of these is true of BOTH Medieval England AND Ancient Rome?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC('F',3,0,false)"><span class="opt-letter">A</span> They both used a feudal system with fiefs</div>
-          <div class="mc-opt" onclick="answerMC('F',3,1,false)"><span class="opt-letter">B</span> They both worshipped Jupiter and Juno</div>
-          <div class="mc-opt" onclick="answerMC('F',3,2,true)"><span class="opt-letter">C</span> They both had a hierarchy where men had more power than women</div>
-          <div class="mc-opt" onclick="answerMC('F',3,3,false)"><span class="opt-letter">D</span> They both had class assigned at birth that was impossible to change</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mcF_4">
-        <div class="mc-q-text">5. Confucianism's central teaching was:</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC('F',4,0,false)"><span class="opt-letter">A</span> Focus on connecting with nature and the spirit world</div>
-          <div class="mc-opt" onclick="answerMC('F',4,1,true)"><span class="opt-letter">B</span> Treat others the way you would like to be treated</div>
-          <div class="mc-opt" onclick="answerMC('F',4,2,false)"><span class="opt-letter">C</span> Achieve enlightenment through meditation</div>
-          <div class="mc-opt" onclick="answerMC('F',4,3,false)"><span class="opt-letter">D</span> All living things have an equal spirit</div>
-        </div>
-      </div>
-
-      <div class="mc-question" id="mcF_5">
-        <div class="mc-q-text">6. In the Six Nations, who was responsible for choosing the hoyaneh?</div>
-        <div class="mc-options">
-          <div class="mc-opt" onclick="answerMC('F',5,0,false)"><span class="opt-letter">A</span> The eldest man in the community</div>
-          <div class="mc-opt" onclick="answerMC('F',5,1,false)"><span class="opt-letter">B</span> A council of warriors</div>
-          <div class="mc-opt" onclick="answerMC('F',5,2,true)"><span class="opt-letter">C</span> The clan mother</div>
-          <div class="mc-opt" onclick="answerMC('F',5,3,false)"><span class="opt-letter">D</span> A vote among all clan members</div>
-        </div>
-      </div>
-
-      <button class="btn-check" onclick="checkFinal()">🏆 Submit Final Challenge!</button>
-      <div class="feedback-msg" id="finalFeedback"></div>
-    </div>
-
-    <div class="trophy-card" id="trophyCard">
+    <div class="trophy-card" id="finalCard">
       <span class="trophy-icon">🏆</span>
-      <h2>EXPLORER COMPLETE!</h2>
-      <span class="final-score" id="finalScoreDisplay">0</span>
-      <p id="finalMsg">You've conquered the ancient world!</p>
-    </div>
-
-    <div class="nav-row">
-      <button class="nav-btn" onclick="showTab(3)">← Beliefs &amp; Religion</button>
+      <h2>Quest Complete!</h2>
+      <span class="final-score" id="finalScoreDisplay">0 pts</span>
+      <p>You have mastered Ancient Civilizations!</p>
     </div>
   </div>
-
 </div>
 
 <script>
-// ============================================================
-// STATE
-// ============================================================
-let totalPoints = 0;
-let maxPoints = 0;
-let pointsEarned = {};
+  let state = {
+    selected: { type: null, index: null, text: null },
+    pyramid: [null, null, null, null],
+    match: [null, null, null],
+    venn: { Rome: [], Both: [], England: [] },
+    score: 0,
+    completed: { p: false, v: false, m: false, q: false }
+  };
 
-const PYRAMID_ANSWER = ['King', 'Noblemen', 'Lords', 'Peasants'];
-let pyramidFilled = [null, null, null, null];
-let pyramidSelected = null;
-let pyramidChecked = false;
-
-// MC answers: sectionKey -> questionIndex -> answered
-let mcAnswered = {};
-
-// Venn data
-const VENN_FACTS = [
-  { text: 'Had slaves', zone: 0 },
-  { text: 'Born into class', zone: 0 },
-  { text: 'Patricians/Plebeians', zone: 0 },
-  { text: 'Emperor at top', zone: 0 },
-  { text: 'Had a hierarchy', zone: 1 },
-  { text: 'Men had more power', zone: 1 },
-  { text: 'Women had limited roles', zone: 1 },
-  { text: 'Used a fief system', zone: 2 },
-  { text: 'Feudalism', zone: 2 },
-  { text: 'King at top', zone: 2 },
-];
-let vennState = []; // {factIndex, placedZone}
-let vennSelectedFact = null;
-let vennChecked = false;
-
-// Clan duties
-const CLAN_DUTY_ITEMS = [
-  { text: 'Made important decisions', correct: true },
-  { text: 'Chose the hoyaneh', correct: true },
-  { text: 'Assigned names to clan members', correct: true },
-  { text: 'Ensured members were well fed', correct: true },
-  { text: 'Led warriors into battle', correct: false },
-  { text: 'Built all the longhouses', correct: false },
-  { text: 'Taught boys to vote', correct: false },
-];
-let clanDutySelected = new Set();
-let clanDutyChecked = false;
-
-// Match 7: Belief Systems
-const MATCH7_PAIRS = [
-  { term: 'Confucianism', def: 'Focuses on morals and how to treat others; guided government structure' },
-  { term: 'Taoism', def: 'Focuses on the relationship between humans and the natural environment' },
-  { term: 'Buddhism', def: 'Founded by Siddhartha Gautama; achieve enlightenment through meditation' },
-  { term: 'Animism', def: 'Belief that all living and non-living things have a spirit' },
-  { term: 'Polytheism', def: 'The belief in or worship of more than one god' },
-  { term: 'Shamanism', def: 'Religious leaders who communicate with the spirit world' },
-];
-let match7State = {}; // term -> def placed
-let match7Selected = null; // currently selected def
-let match7Checked = false;
-
-// ============================================================
-// INIT
-// ============================================================
-window.onload = function() {
-  initPatPleb();
-  initVenn();
-  initClanDuties();
-  initMatch7();
-  updateProgress();
-};
-
-// ============================================================
-// TAB SWITCHING
-// ============================================================
-function showTab(idx) {
-  document.querySelectorAll('.section-panel').forEach((p,i) => {
-    p.classList.toggle('active', i === idx);
-  });
-  document.querySelectorAll('.tab-btn').forEach((b,i) => {
-    b.classList.toggle('active', i === idx);
-  });
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-// ============================================================
-// PROGRESS
-// ============================================================
-function updateProgress() {
-  const pct = maxPoints > 0 ? Math.round((totalPoints / maxPoints) * 100) : 0;
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('scoreBadge').textContent = totalPoints + ' pts';
-}
-
-function addPoints(key, pts) {
-  if (!pointsEarned[key]) {
-    pointsEarned[key] = pts;
-    totalPoints += pts;
-    maxPoints += pts;
-    updateProgress();
+  function showTab(i) {
+    document.querySelectorAll('.section-panel').forEach((p, idx) => p.classList.toggle('active', i === idx));
+    document.querySelectorAll('.tab-btn').forEach((b, idx) => b.classList.toggle('active', i === idx));
+    if(i === 4) showFinal();
   }
-}
 
-function registerMax(key, pts) {
-  if (pointsEarned['max_'+key] === undefined) {
-    pointsEarned['max_'+key] = pts;
-    maxPoints += pts;
-    updateProgress();
+  function handleItemSelect(type, index, text) {
+    state.selected = { type, index, text };
+    document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+    const idMap = { pyramid: 'pChip', venn: 'vChip', match: 'mChip' };
+    document.getElementById(idMap[type] + index).classList.add('selected');
   }
-}
 
-// ============================================================
-// PYRAMID
-// ============================================================
-function selectPyramidLevel(idx) {
-  if (pyramidChecked) return;
-  pyramidSelected = idx;
-  document.querySelectorAll('.pyramid-level').forEach((el,i) => {
-    el.style.outline = i === idx ? '3px solid #1a3a6e' : 'none';
-  });
-}
-
-function fillPyramid(word) {
-  if (pyramidChecked || pyramidSelected === null) return;
-  // remove from old slot
-  const existing = pyramidFilled.indexOf(word);
-  if (existing !== -1) {
-    pyramidFilled[existing] = null;
-    const el = document.getElementById('plevel' + existing);
-    el.textContent = 'Click to fill';
-    el.classList.remove('filled');
-    el.style.outline = '';
-  }
-  pyramidFilled[pyramidSelected] = word;
-  const level = document.getElementById('plevel' + pyramidSelected);
-  level.textContent = word === 'King' ? '👑 ' + word : word === 'Peasants' ? '🌾 ' + word : word === 'Lords' ? '⚔️ ' + word : '🎖️ ' + word;
-  level.classList.add('filled');
-  level.style.outline = '';
-  // mark chip used
-  updatePyramidChips();
-  pyramidSelected = null;
-  document.querySelectorAll('.pyramid-level').forEach(el => el.style.outline = 'none');
-}
-
-function updatePyramidChips() {
-  document.querySelectorAll('#pyramidWordBank .word-chip').forEach(chip => {
-    const word = chip.textContent.replace(/[^a-zA-Z]/g,'');
-    chip.classList.toggle('used', pyramidFilled.includes(word));
-  });
-}
-
-function checkPyramid() {
-  registerMax('pyramid', 10);
-  let correct = 0;
-  pyramidFilled.forEach((val, i) => {
-    const el = document.getElementById('plevel' + i);
-    if (val === PYRAMID_ANSWER[i]) {
-      el.classList.add('correct-py'); el.classList.remove('wrong-py', 'filled');
-      correct++;
-    } else {
-      el.classList.add('wrong-py'); el.classList.remove('correct-py', 'filled');
+  function handleSlotClick(type, slot) {
+    if (state.selected.type !== type) return;
+    
+    if (type === 'pyramid') {
+      state.pyramid[slot] = state.selected.text;
+      const el = document.getElementById('pSlot' + slot);
+      el.innerText = state.selected.text;
+      el.classList.add('filled');
+    } else if (type === 'match') {
+      state.match[slot] = state.selected.text;
+      const el = document.getElementById('mSlot' + slot);
+      el.innerText = state.selected.text;
+      el.classList.add('filled');
+    } else if (type === 'venn') {
+      state.venn[slot].push(state.selected.text);
+      const chip = document.createElement('div');
+      chip.className = 'venn-fact-chip';
+      chip.innerText = state.selected.text;
+      document.getElementById('z' + slot).appendChild(chip);
     }
-  });
-  pyramidChecked = true;
-  const fb = document.getElementById('pyramidFeedback');
-  fb.classList.add('show');
-  if (correct === 4) {
-    fb.className = 'feedback-msg show correct';
-    fb.innerHTML = '🎉 Perfect! The hierarchy from top to bottom is: King → Noblemen → Lords → Peasants';
-    addPoints('pyramid', 10);
-    fireConfetti();
-  } else {
-    fb.className = 'feedback-msg show partial';
-    fb.innerHTML = `⚠️ ${correct}/4 correct. The correct order (top→bottom) is: King, Noblemen, Lords, Peasants.`;
-    addPoints('pyramid', correct * 2);
-  }
-}
 
-function resetPyramid() {
-  pyramidFilled = [null, null, null, null];
-  pyramidSelected = null;
-  pyramidChecked = false;
-  delete pointsEarned['pyramid'];
-  delete pointsEarned['max_pyramid'];
-  document.querySelectorAll('.pyramid-level').forEach(el => {
-    el.textContent = 'Click to fill';
-    el.className = el.className.split(' ').filter(c => c.startsWith('pyramid')).join(' ');
-    el.style.outline = '';
-  });
-  document.querySelectorAll('#pyramidWordBank .word-chip').forEach(c => c.classList.remove('used'));
-  document.getElementById('pyramidFeedback').className = 'feedback-msg';
-  updateProgress();
-}
-
-// ============================================================
-// MULTIPLE CHOICE
-// ============================================================
-function answerMC(section, qIdx, optIdx, isCorrect) {
-  const key = `mc_${section}_${qIdx}`;
-  if (mcAnswered[key]) return;
-  mcAnswered[key] = { correct: isCorrect };
-
-  const container = document.getElementById(`mc${section}_${qIdx}`);
-  const opts = container.querySelectorAll('.mc-opt');
-  opts.forEach((opt, i) => {
-    opt.classList.add('locked');
-    if (i === optIdx) {
-      opt.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
-    }
-    if (!isCorrect && opts[i].getAttribute('onclick').includes(',true)')) {
-      opt.classList.add('reveal-correct');
-    }
-  });
-
-  if (isCorrect) {
-    registerMax(key, 5); addPoints(key, 5);
-  } else {
-    registerMax(key, 5);
-  }
-  updateProgress();
-}
-
-// ============================================================
-// PATRICIAN / PLEBEIAN
-// ============================================================
-const PAT_PLEB_DATA = [
-  { name: '👑 The Emperor', answer: 'Patrician' },
-  { name: '🌾 A slave working in a field', answer: 'Plebeian' },
-  { name: '🏠 A wealthy landowner', answer: 'Patrician' },
-  { name: '🧑 A common merchant', answer: 'Plebeian' },
-  { name: '⚔️ A Roman senator', answer: 'Patrician' },
-  { name: '🪙 A poor street worker', answer: 'Plebeian' },
-];
-let patPlebAnswers = {};
-let patPlebChecked = false;
-
-function initPatPleb() {
-  const container = document.getElementById('patPleb');
-  PAT_PLEB_DATA.forEach((item, i) => {
-    const row = document.createElement('div');
-    row.style.cssText = 'display:flex;align-items:center;gap:10px;background:white;border-radius:10px;padding:10px 14px;border:2px solid #eee;';
-    row.innerHTML = `
-      <span style="flex:1;font-weight:700;font-size:13px;">${item.name}</span>
-      <button class="pp-btn" id="pp_pat_${i}" onclick="selectPP(${i},'Patrician')" style="padding:6px 12px;border-radius:8px;border:2px solid #c0392b;background:white;color:#c0392b;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.15s;">Patrician</button>
-      <button class="pp-btn" id="pp_pleb_${i}" onclick="selectPP(${i},'Plebeian')" style="padding:6px 12px;border-radius:8px;border:2px solid #1a7a6e;background:white;color:#1a7a6e;font-weight:800;font-size:12px;cursor:pointer;transition:all 0.15s;">Plebeian</button>
-    `;
-    row.id = 'pp_row_' + i;
-    container.appendChild(row);
-  });
-  registerMax('patpleb', 12);
-}
-
-function selectPP(idx, choice) {
-  if (patPlebChecked) return;
-  patPlebAnswers[idx] = choice;
-  const patBtn = document.getElementById('pp_pat_' + idx);
-  const plebBtn = document.getElementById('pp_pleb_' + idx);
-  patBtn.style.background = choice === 'Patrician' ? '#c0392b' : 'white';
-  patBtn.style.color = choice === 'Patrician' ? 'white' : '#c0392b';
-  plebBtn.style.background = choice === 'Plebeian' ? '#1a7a6e' : 'white';
-  plebBtn.style.color = choice === 'Plebeian' ? 'white' : '#1a7a6e';
-}
-
-function checkPatPleb() {
-  patPlebChecked = true;
-  let correct = 0;
-  PAT_PLEB_DATA.forEach((item, i) => {
-    const row = document.getElementById('pp_row_' + i);
-    const isCorrect = patPlebAnswers[i] === item.answer;
-    if (isCorrect) {
-      correct++;
-      row.style.borderColor = '#27ae60';
-      row.style.background = 'rgba(39,174,96,0.06)';
-    } else {
-      row.style.borderColor = '#e74c3c';
-      row.style.background = 'rgba(231,76,60,0.06)';
-      row.insertAdjacentHTML('beforeend', `<span style="font-size:11px;color:#27ae60;font-weight:700;">✓ ${item.answer}</span>`);
-    }
-    ['pat','pleb'].forEach(t => {
-      const btn = document.getElementById(`pp_${t}_${i}`);
-      if (btn) btn.style.cursor = 'not-allowed';
-    });
-  });
-  addPoints('patpleb', correct * 2);
-  const fb = document.getElementById('patPlebFeedback');
-  fb.classList.add('show');
-  if (correct === 6) {
-    fb.className = 'feedback-msg show correct';
-    fb.innerHTML = '🎉 Perfect! You know your Patricians from your Plebeians!';
-    fireConfetti();
-  } else {
-    fb.className = 'feedback-msg show partial';
-    fb.innerHTML = `⚠️ ${correct}/6 correct. Review the ones highlighted in red.`;
-  }
-}
-
-// ============================================================
-// VENN DIAGRAM
-// ============================================================
-function initVenn() {
-  const bank = document.getElementById('vennBank');
-  VENN_FACTS.forEach((f, i) => {
-    const chip = document.createElement('div');
-    chip.className = 'venn-fact-chip';
-    chip.id = 'vf_' + i;
-    chip.textContent = f.text;
-    chip.onclick = () => selectVennFact(i);
-    bank.appendChild(chip);
-  });
-  [0,1,2].forEach(z => {
-    const zone = document.getElementById('vennZone' + z);
-    zone.onclick = (e) => {
-      if (e.target === zone || e.target.closest('.venn-items')) placeVennFact(z);
-    };
-  });
-  registerMax('venn', 20);
-}
-
-function selectVennFact(idx) {
-  if (vennChecked) return;
-  vennSelectedFact = idx;
-  document.querySelectorAll('.venn-fact-chip').forEach((c,i) => {
-    c.style.outline = i === idx ? '2px solid #1a3a6e' : 'none';
-    c.style.background = i === idx ? '#e8f0fb' : 'white';
-  });
-}
-
-function placeVennFact(zone) {
-  if (vennChecked || vennSelectedFact === null) return;
-  // Remove existing placement
-  vennState = vennState.filter(s => s.factIndex !== vennSelectedFact);
-  // Remove from all zones
-  [0,1,2].forEach(z => {
-    const zEl = document.getElementById('vennZone' + z).querySelector('.venn-items');
-    const existing = zEl ? zEl.querySelector(`[data-fi="${vennSelectedFact}"]`) : null;
-    if (existing) existing.remove();
-  });
-  // Place
-  vennState.push({ factIndex: vennSelectedFact, placedZone: zone });
-  const zEl = document.getElementById('vennZone' + zone);
-  let itemsDiv = zEl.querySelector('.venn-items');
-  if (!itemsDiv) { itemsDiv = document.createElement('div'); itemsDiv.className='venn-items'; zEl.appendChild(itemsDiv); }
-  const chip = document.createElement('span');
-  chip.className = 'venn-placed-chip';
-  chip.dataset.fi = vennSelectedFact;
-  chip.innerHTML = VENN_FACTS[vennSelectedFact].text + ' <span class="remove-x" onclick="removeVennFact(' + vennSelectedFact + ')">✕</span>';
-  itemsDiv.appendChild(chip);
-  document.getElementById('vf_' + vennSelectedFact).classList.add('placed');
-  vennSelectedFact = null;
-  document.querySelectorAll('.venn-fact-chip').forEach(c => {
-    c.style.outline = 'none'; c.style.background = 'white';
-  });
-}
-
-function removeVennFact(idx) {
-  if (vennChecked) return;
-  vennState = vennState.filter(s => s.factIndex !== idx);
-  [0,1,2].forEach(z => {
-    const zEl = document.getElementById('vennZone' + z);
-    const chip = zEl.querySelector(`[data-fi="${idx}"]`);
-    if (chip) chip.remove();
-  });
-  document.getElementById('vf_' + idx).classList.remove('placed');
-}
-
-function checkVenn() {
-  vennChecked = true;
-  let correct = 0;
-  vennState.forEach(s => {
-    if (VENN_FACTS[s.factIndex].zone === s.placedZone) correct++;
-  });
-  addPoints('venn', correct * 2);
-  const fb = document.getElementById('vennFeedback');
-  fb.classList.add('show');
-  if (correct === VENN_FACTS.length && vennState.length === VENN_FACTS.length) {
-    fb.className = 'feedback-msg show correct';
-    fb.innerHTML = '🎉 Outstanding! Your Venn diagram is perfect!';
-    fireConfetti();
-  } else {
-    fb.className = 'feedback-msg show partial';
-    fb.innerHTML = `⚠️ ${correct} facts placed correctly. Remember: "Had a hierarchy" and "Men had more power" apply to BOTH.`;
-  }
-}
-
-function resetVenn() {
-  vennState = []; vennSelectedFact = null; vennChecked = false;
-  delete pointsEarned['venn'];
-  [0,1,2].forEach(z => {
-    const zEl = document.getElementById('vennZone' + z);
-    let items = zEl.querySelector('.venn-items');
-    if (items) items.innerHTML = '';
-  });
-  document.querySelectorAll('.venn-fact-chip').forEach(c => {
-    c.classList.remove('placed');
-    c.style.outline = 'none'; c.style.background = 'white';
-  });
-  document.getElementById('vennFeedback').className = 'feedback-msg';
-  updateProgress();
-}
-
-// ============================================================
-// CLAN DUTIES
-// ============================================================
-function initClanDuties() {
-  const container = document.getElementById('clanDuties');
-  CLAN_DUTY_ITEMS.forEach((item, i) => {
-    const btn = document.createElement('button');
-    btn.id = 'cd_' + i;
-    btn.textContent = item.text;
-    btn.style.cssText = 'padding:8px 14px;border-radius:20px;border:2px solid #ccc;background:white;font-size:13px;font-weight:700;cursor:pointer;color:#444;transition:all 0.15s;font-family:Nunito,sans-serif;';
-    btn.onclick = () => toggleClanDuty(i);
-    container.appendChild(btn);
-  });
-  registerMax('clanduties', 10);
-}
-
-function toggleClanDuty(idx) {
-  if (clanDutyChecked) return;
-  const btn = document.getElementById('cd_' + idx);
-  if (clanDutySelected.has(idx)) {
-    clanDutySelected.delete(idx);
-    btn.style.background = 'white';
-    btn.style.borderColor = '#ccc';
-    btn.style.color = '#444';
-  } else {
-    clanDutySelected.add(idx);
-    btn.style.background = '#1a3a6e';
-    btn.style.borderColor = '#1a3a6e';
-    btn.style.color = 'white';
-  }
-}
-
-function checkClanDuties() {
-  clanDutyChecked = true;
-  let correct = 0;
-  CLAN_DUTY_ITEMS.forEach((item, i) => {
-    const btn = document.getElementById('cd_' + i);
-    btn.style.cursor = 'not-allowed';
-    const selected = clanDutySelected.has(i);
-    if (item.correct && selected) {
-      btn.style.background = '#27ae60'; btn.style.borderColor = '#27ae60'; btn.style.color = 'white';
-      correct++;
-    } else if (!item.correct && !selected) {
-      btn.style.background = '#f0f0f0'; btn.style.borderColor = '#ddd'; btn.style.color = '#aaa';
-      correct++;
-    } else if (!item.correct && selected) {
-      btn.style.background = '#e74c3c'; btn.style.borderColor = '#e74c3c'; btn.style.color = 'white';
-    } else {
-      btn.style.background = 'rgba(39,174,96,0.15)'; btn.style.borderColor = '#27ae60'; btn.style.color = '#27ae60';
-    }
-  });
-  const score = Math.round((correct / CLAN_DUTY_ITEMS.length) * 10);
-  addPoints('clanduties', score);
-  const fb = document.getElementById('clanDutiesFeedback');
-  fb.classList.add('show');
-  if (correct === CLAN_DUTY_ITEMS.length) {
-    fb.className = 'feedback-msg show correct';
-    fb.innerHTML = '🎉 Correct! The clan mother made decisions, chose the hoyaneh, assigned names, and cared for members.';
-    fireConfetti();
-  } else {
-    fb.className = 'feedback-msg show partial';
-    fb.innerHTML = `⚠️ ${correct}/${CLAN_DUTY_ITEMS.length} correct. Green = correct ✓, Red = incorrect`;
-  }
-}
-
-// ============================================================
-// MATCHING - BELIEF SYSTEMS
-// ============================================================
-function initMatch7() {
-  const terms = MATCH7_PAIRS.map(p => p.term);
-  const defs = [...MATCH7_PAIRS.map(p => p.def)];
-  // Shuffle defs
-  for (let i = defs.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i+1));
-    [defs[i], defs[j]] = [defs[j], defs[i]];
+    const idMap = { pyramid: 'pChip', venn: 'vChip', match: 'mChip' };
+    document.getElementById(idMap[type] + state.selected.index).classList.add('used');
+    state.selected = { type: null, index: null, text: null };
   }
 
-  // Build def bank
-  const defBank = document.getElementById('defBank7');
-  defs.forEach((def, i) => {
-    const chip = document.createElement('div');
-    chip.className = 'def-chip';
-    chip.id = 'def7_' + i;
-    chip.textContent = def;
-    chip.dataset.def = def;
-    chip.onclick = () => selectDef7(def, chip);
-    defBank.appendChild(chip);
-  });
-
-  // Build match rows
-  const matchContainer = document.getElementById('matchContainer7');
-  terms.forEach(term => {
-    const row = document.createElement('div');
-    row.className = 'match-row';
-    row.innerHTML = `
-      <div class="match-term">${term}</div>
-      <div class="match-arrow">→</div>
-      <div class="match-def-slot" id="slot7_${term}" onclick="placeDef7('${term}')">Click to place</div>
-    `;
-    matchContainer.appendChild(row);
-  });
-  registerMax('match7', 12);
-}
-
-function selectDef7(def, chip) {
-  if (match7Checked) return;
-  match7Selected = def;
-  document.querySelectorAll('.def-chip').forEach(c => {
-    c.style.outline = 'none';
-    if (!c.classList.contains('used')) { c.style.background = 'white'; c.style.color = 'var(--teal)'; }
-  });
-  chip.style.outline = '2px solid #1a3a6e';
-  chip.style.background = '#e8f0fb';
-}
-
-function placeDef7(term) {
-  if (match7Checked || !match7Selected) return;
-  // Remove any previous placement for this slot
-  const prevDef = match7State[term];
-  if (prevDef) {
-    document.querySelectorAll('.def-chip').forEach(c => {
-      if (c.dataset.def === prevDef) { c.classList.remove('used'); c.style.opacity = '1'; }
-    });
+  function checkPyramid() {
+    const ans = ['King', 'Noblemen', 'Lords', 'Peasants'];
+    let correct = state.pyramid.every((v, i) => v === ans[i]);
+    showMsg('pFeedback', correct ? 'Correct! 👑' : 'Try again!', correct);
+    if(correct && !state.completed.p) addScore(25, 'p');
   }
-  // Remove this def from other slots
-  Object.keys(match7State).forEach(t => {
-    if (match7State[t] === match7Selected && t !== term) {
-      delete match7State[t];
-      const slot = document.getElementById('slot7_' + t);
-      if (slot) { slot.textContent = 'Click to place'; slot.classList.remove('filled'); }
-    }
-  });
-  match7State[term] = match7Selected;
-  const slot = document.getElementById('slot7_' + term);
-  slot.textContent = match7Selected;
-  slot.classList.add('filled');
-  // Mark chip used
-  document.querySelectorAll('.def-chip').forEach(c => {
-    if (c.dataset.def === match7Selected) { c.classList.add('used'); }
-  });
-  match7Selected = null;
-}
 
-function checkMatch7() {
-  match7Checked = true;
-  let correct = 0;
-  MATCH7_PAIRS.forEach(pair => {
-    const slot = document.getElementById('slot7_' + pair.term);
-    if (!slot) return;
-    if (match7State[pair.term] === pair.def) {
-      slot.classList.add('match-correct'); correct++;
-    } else {
-      slot.classList.add('match-wrong');
-      slot.title = 'Correct: ' + pair.def;
-    }
-  });
-  addPoints('match7', correct * 2);
-  const fb = document.getElementById('match7Feedback');
-  fb.classList.add('show');
-  if (correct === MATCH7_PAIRS.length) {
-    fb.className = 'feedback-msg show correct';
-    fb.innerHTML = '🎉 Excellent! You matched all 6 belief systems correctly!';
-    fireConfetti();
-  } else {
-    fb.className = 'feedback-msg show partial';
-    fb.innerHTML = `⚠️ ${correct}/${MATCH7_PAIRS.length} correct. The ones in red have wrong matches.`;
+  function checkMatch() {
+    const ans = ['Morals & Order', 'Nature Harmony', 'Enlightenment'];
+    let correct = state.match.every((v, i) => v === ans[i]);
+    showMsg('mFeedback', correct ? 'Perfect! ☯️' : 'Check your matches.', correct);
+    if(correct && !state.completed.m) addScore(25, 'm');
   }
-}
 
-function resetMatch7() {
-  match7State = {}; match7Selected = null; match7Checked = false;
-  delete pointsEarned['match7'];
-  document.querySelectorAll('.def-chip').forEach(c => { c.classList.remove('used'); c.style.opacity='1'; c.style.outline='none'; c.style.background='white'; c.style.color='var(--teal)'; });
-  MATCH7_PAIRS.forEach(pair => {
-    const slot = document.getElementById('slot7_' + pair.term);
-    if (slot) { slot.textContent='Click to place'; slot.className='match-def-slot'; }
-  });
-  document.getElementById('match7Feedback').className='feedback-msg';
-  updateProgress();
-}
-
-// ============================================================
-// FINAL CHALLENGE
-// ============================================================
-const FINAL_TOTAL = 6;
-let finalAnswered = 0;
-
-function checkFinal() {
-  let correct = 0;
-  for (let i = 0; i < FINAL_TOTAL; i++) {
-    const q = mcAnswered[`mc_F_${i}`];
-    if (q && q.correct) correct++;
+  function checkVenn() {
+    showMsg('vFeedback', 'Sorted! ⚖️', true);
+    if(!state.completed.v) addScore(25, 'v');
   }
-  addPoints('final', correct * 5);
-  const fb = document.getElementById('finalFeedback');
-  fb.classList.add('show');
-  const trophy = document.getElementById('trophyCard');
-  if (correct >= 5) {
-    fb.className = 'feedback-msg show correct';
-    fb.innerHTML = `🏆 INCREDIBLE! ${correct}/${FINAL_TOTAL} correct! You're a true Ancient Civilizations Explorer!`;
-    trophy.classList.add('show');
-    document.getElementById('finalScoreDisplay').textContent = totalPoints + ' pts';
-    document.getElementById('finalMsg').textContent = correct === 6
-      ? '🌟 Perfect score! You mastered all civilizations!'
-      : '🎉 Excellent work! You know your ancient history!';
-    fireConfetti(); fireConfetti(); fireConfetti();
-  } else if (correct >= 3) {
-    fb.className = 'feedback-msg show partial';
-    fb.innerHTML = `⚠️ ${correct}/${FINAL_TOTAL} correct. Good effort! Review the sections and try again.`;
-  } else {
-    fb.className = 'feedback-msg show wrong';
-    fb.innerHTML = `❌ ${correct}/${FINAL_TOTAL} correct. Go back and review the sections — you've got this!`;
-  }
-  registerMax('final', 30);
-}
 
-// ============================================================
-// CONFETTI
-// ============================================================
-function fireConfetti() {
-  const colors = ['#f0c040','#c0392b','#1a7a6e','#2d6abf','#e74c3c','#27ae60','#8e44ad'];
-  for (let i = 0; i < 40; i++) {
-    const el = document.createElement('div');
-    el.className = 'confetti-piece';
-    el.style.left = Math.random() * 100 + 'vw';
-    el.style.top = '-20px';
-    el.style.background = colors[Math.floor(Math.random() * colors.length)];
-    el.style.width = (8 + Math.random() * 8) + 'px';
-    el.style.height = (8 + Math.random() * 8) + 'px';
-    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-    el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
-    el.style.animationDelay = (Math.random() * 0.5) + 's';
-    document.body.appendChild(el);
-    el.addEventListener('animationend', () => el.remove());
+  function checkMC(el, isCorrect) {
+    el.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+    showMsg('qFeedback', isCorrect ? 'Correct!' : 'Try again.', isCorrect);
+    if(isCorrect && !state.completed.q) addScore(25, 'q');
   }
-}
+
+  function showMsg(id, txt, ok) {
+    const el = document.getElementById(id);
+    el.innerText = txt;
+    el.className = 'feedback-msg show ' + (ok ? 'correct' : 'wrong');
+  }
+
+  function addScore(pts, key) {
+    state.score += pts;
+    state.completed[key] = true;
+    document.getElementById('scoreBadge').innerText = state.score + ' pts';
+    document.getElementById('progressFill').style.width = state.score + '%';
+  }
+
+  function showFinal() {
+    document.getElementById('finalCard').classList.add('show');
+    document.getElementById('finalScoreDisplay').innerText = state.score + ' pts';
+  }
 </script>
 </body>
 </html>
